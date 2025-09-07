@@ -1,0 +1,17 @@
+{
+  "rate_hz": 5,
+  "window_sec": 60,
+  "group_by_source": true,
+  "detector": { "alpha": 0.05, "z_threshold": 3.0 },
+  "channels": [
+    { "name": "temp_c", "unit": "C", "min": -40, "max": 85, "group": "Thermal",
+      "breach": { "direction": "above", "threshold": 70 } },
+    { "name": "voltage", "unit": "V", "min": 0, "max": 5, "group": "Power",
+      "breach": { "direction": "below", "threshold": 3.0 } },
+    { "name": "current", "unit": "A", "min": 0, "max": 5, "group": "Power",
+      "breach": { "direction": "above", "threshold": 1.5 } }
+  ],
+  "sources": [
+    { "type": "file", "name": "tail1", "path": "examples/tail_sample.jsonl" }
+  ]
+}
